@@ -9,11 +9,14 @@ Pequeño catálogo web para filtrar actividades pedagógicas por nivel, área, r
    ```html
    <link rel="stylesheet" href="css/styles.css" />
    ```
-3. **Carga el script principal como módulo** justo antes de cerrar el `<body>`:
+3. **Carga los scripts en orden (data primero, luego lógica)** justo antes de cerrar el `<body>`:
    ```html
-   <script type="module" src="js/app.js"></script>
+   <!-- Data primero, luego lógica -->
+   <script src="js/sgp-data.js"></script>
+   <script src="js/repertorio.js"></script>
+   <script src="js/sgp-repertorio.js"></script>
    ```
-   Este archivo importa los datos desde `js/datosActividades.js`, que a su vez reúne las actividades definidas en `js/actividades/*.js`.
+   `sgp-data.js` define `window.REPERTORIO_ACTIVIDADES_BASE` con protección contra redeclaraciones (evita el error `Identifier "REPERTORIO_ACTIVIDADES_BASE" has already been declared` si el archivo se carga más de una vez). `repertorio.js` aporta la lógica de filtrado/render y `sgp-repertorio.js` inicializa el catálogo usando los IDs existentes del formulario y la lista.
 4. **Usa el `template` y los IDs existentes** si quieres colocar el filtro en otra página. El formulario (`#filtro-form`), el contenedor de resultados (`#lista-actividades`), el estado (`#estado`) y el `<template id="actividad-template">` deben conservarse para que el JavaScript pueda tomar y renderizar los datos.
 5. **Agrega o modifica actividades** editando los archivos en `js/actividades/`. Cada elemento sigue la forma:
    ```js
