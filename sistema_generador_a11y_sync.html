@@ -40,7 +40,10 @@
   .badges{display:flex;flex-wrap:wrap;gap:.35rem}
   .badge{background:#0f172a;border:1px solid var(--border);padding:.1rem .45rem;border-radius:999px;font-size:.72rem;color:#cbd5e1}
   .grid{display:grid;gap:1rem}
-  .charts{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .charts{display:grid;grid-template-columns:1fr;gap:1rem}
+  @media (min-width: 1200px){
+    .charts{grid-template-columns:1fr 1fr;align-items:start}
+  }
   .table-card{background:radial-gradient(1200px 600px at 0% -10%, rgba(56,189,248,.08), transparent 40%), #0b1220;border:1px solid var(--border);border-radius:12px;padding:1rem}
   table{width:100%;border-collapse:collapse}
   th,td{border:1px solid var(--border);padding:.6rem;vertical-align:top}
