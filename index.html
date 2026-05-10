@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actividades pedagógicas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <h1>Banco de actividades pedagógicas</h1>
+      <p>Busca y filtra actividades listas para usar en el aula.</p>
+      <form id="filtro-form" class="filtros">
+        <div class="filtros__grupo">
+          <label for="nivel">Nivel</label>
+          <select id="nivel" name="nivel">
+            <option value="">Todos</option>
+            <option value="Inicial">Inicial</option>
+            <option value="Primaria">Primaria</option>
+            <option value="Secundaria">Secundaria</option>
+          </select>
+        </div>
+        <div class="filtros__grupo">
+          <label for="area">Área</label>
+          <select id="area" name="area">
+            <option value="">Todas</option>
+            <option value="Lengua">Lengua</option>
+            <option value="Matemática">Matemática</option>
+            <option value="Ciencias">Ciencias</option>
+          </select>
+        </div>
+        <div class="filtros__grupo">
+          <label for="recurso">Recurso</label>
+          <select id="recurso" name="recurso">
+            <option value="">Cualquiera</option>
+            <option value="Impreso">Impreso</option>
+            <option value="Digital">Digital</option>
+            <option value="Manipulativo">Manipulativo</option>
+          </select>
+        </div>
+        <div class="filtros__grupo">
+          <label for="eje">Eje experiencial</label>
+          <select id="eje" name="eje">
+            <option value="">Todos</option>
+            <option value="Naturaleza Viva">Naturaleza Viva</option>
+            <option value="Luz, Materia y Transformación">Luz, Materia y Transformación</option>
+            <option value="Cuerpo, Movimiento y Emociones">Cuerpo, Movimiento y Emociones</option>
+            <option value="Lenguajes Expresivos">Lenguajes Expresivos</option>
+            <option value="Tecnología, Herramientas y Construcción">Tecnología, Herramientas y Construcción</option>
+            <option value="Vida Cotidiana y Comunidad">Vida Cotidiana y Comunidad</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Aplicar filtros</button>
+        <button type="reset" class="btn btn--secundario" id="limpiar">Limpiar</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section aria-live="polite">
+      <div class="estado" id="estado"></div>
+      <div id="lista-actividades" class="grid"></div>
+    </section>
+  </main>
+
+  <template id="actividad-template">
+    <article class="actividad">
+      <header class="actividad__encabezado">
+        <p class="actividad__nivel"></p>
+        <p class="actividad__area"></p>
+      </header>
+      <p class="actividad__eje"></p>
+      <h2 class="actividad__titulo"></h2>
+      <p class="actividad__descripcion"></p>
+      <ul class="actividad__recursos"></ul>
+    </article>
+  </template>
+
+  <!-- Data primero, luego lógica -->
+  <script src="js/sgp-data.js"></script>
+  <script src="js/repertorio.js"></script>
+  <script src="js/sgp-repertorio.js"></script>
+</body>
+</html>
